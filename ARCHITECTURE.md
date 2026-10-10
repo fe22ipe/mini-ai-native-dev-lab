@@ -1,30 +1,23 @@
-# Arquitetura do Mini Laboratório
+# Arquitetura do Painel de Demandas e Ações
 
-Este projeto é uma aplicação simples com 4 partes principais:
+Este projeto possui uma arquitetura simples de aplicação web full stack.
 
-- Frontend: é a interface que o usuário vê no navegador. Fica em `frontend/` e mostra os dados na tela.
-- Backend: é a lógica da aplicação. Fica em `backend/app/` e recebe pedidos do frontend.
-- API: é o ponto de comunicação entre o frontend e o backend. No projeto, ela é criada com FastAPI e expõe endpoints como `/projects`.
-- Banco de dados: guarda os dados persistentes. Neste projeto, o banco é SQLite e armazena os projetos.
+## Frontend
+O frontend foi construído com HTML, CSS e JavaScript puro.
+Ele exibe o formulário de cadastro, a lista de demandas e o painel resumo.
 
-## Como os dados fluem
+## Backend
+O backend foi construído com FastAPI.
+Ele oferece rotas para listar, criar, atualizar, excluir demandas e gerar resumo.
 
-1. O usuário abre o frontend em `http://localhost:8080`.
-2. O frontend chama a API em `http://localhost:8000/projects`.
-3. O backend recebe a requisição.
-4. O backend consulta o banco de dados.
-5. O banco retorna as informações dos projetos.
-6. A API envia os dados em formato JSON.
-7. O frontend recebe esses dados e os mostra na tela.
+## Banco de dados
+O banco utilizado é SQLite.
+Ele armazena as demandas cadastradas no sistema.
 
-## Docker Compose
+## Infraestrutura
+O sistema roda localmente com Docker e Docker Compose.
+Isso permite que o ambiente funcione de forma reproduzível.
 
-O arquivo `docker-compose.yml` organiza e inicia todos os serviços do projeto:
-
-- backend: executa a API
-- frontend: serve a interface HTML/JavaScript
-- volume `lab_data`: mantém o banco salvo entre reinicializações
-
-## Objetivo didático
-
-A ideia é mostrar, de forma simples, como uma aplicação web real é organizada: interface, lógica, API, banco e infraestrutura de execução.
+## Papel da IA
+A IA pode ser usada como apoio para explicar, revisar e comparar soluções.
+Nesta etapa, a referência principal é o gabarito oficial do projeto.

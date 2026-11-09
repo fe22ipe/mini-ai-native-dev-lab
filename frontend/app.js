@@ -3,6 +3,9 @@ const loadButton = document.getElementById("load-demands-btn");
 const statusBox = document.getElementById("status-box");
 const summaryBox = document.getElementById("summary-box");
 const demandList = document.getElementById("demand-list");
+const loadEventsButton = document.getElementById("load-events-btn");
+const eventStatusBox = document.getElementById("event-status-box");
+const eventList = document.getElementById("event-list");
 
 const API_BASE = "http://localhost:8000";
 
@@ -111,3 +114,38 @@ async function removeDemand(id) {
 
 form.addEventListener("submit", createDemand);
 loadButton.addEventListener("click", loadAllData);
+async function fetchEvents() {
+  const response = await fetch(`${API_BASE}/events`);
+  const data = await response.json();
+  return data.events;
+}
+
+function renderEvents(events) {
+  eventList.innerHTML = "";
+  if (!events || events.length === 0) {
+    eventList.innerHTML = "<li>Nenhum evento encontrado.</li>";
+    return;
+  }
+  events.forEach((event) => {
+    const item = document.createElement("li");
+    item.innerHTML = `
+      <strong>${event.source}</strong> - ${event.type}: ${event.value} <br>
+      <small>Data: ${event.created_at}</small>
+    `;
+    eventList.appendChild(item);
+  });
+}
+
+async function loadEvents() {
+  eventStatusBox.textContent = "Carregando eventos...";
+  try {
+    const events = await fetchEvents();
+    renderEvents(events);
+    eventStatusBox.textContent = `Foram carregados ${events.length} eventos.`;
+  } catch (error) {
+    eventStatusBox.textContent = "Erro ao carregar eventos.";
+    console.error(error);
+  }
+}
+
+loadEventsButton.addEventListener("click", loadEvents);

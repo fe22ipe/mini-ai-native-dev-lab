@@ -27,6 +27,17 @@ def init_db():
             )
             """
         )
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                source TEXT NOT NULL,
+                type TEXT NOT NULL,
+                value TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
 
         count = connection.execute("SELECT COUNT(*) FROM demands").fetchone()[0]
 
@@ -146,3 +157,40 @@ def get_summary():
             "in_progress": in_progress,
             "done": done,
         }
+
+def create_event(source, type, value, created_at):
+    with get_connection() as connection:
+        cursor = connection.execute(
+            """
+            INSERT INTO events (source, type, value, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            (source, type, value, created_at),
+        )
+        connection.commit()
+        return get_event_by_id(cursor.lastrowid)
+
+
+def list_events():
+    with get_connection() as connection:
+        rows = connection.execute(
+            """
+            SELECT id, source, type, value, created_at
+            FROM events
+            ORDER BY id
+            """
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+
+def get_event_by_id(event_id: int):
+    with get_connection() as connection:
+        row = connection.execute(
+            """
+            SELECT id, source, type, value, created_at
+            FROM events
+            WHERE id = ?
+            """,
+            (event_id,),
+        ).fetchone()
+        return dict(row) if row else None
